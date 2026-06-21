@@ -46,3 +46,8 @@ knowledge_base/schemas/
 # Misc
 *.bak
 *.tmp
+
+# Project documents (not for repo)
+乡医智守_开发计划书.md
+乡医智守_路演原型.html
+乡医智守_创意展示.html
