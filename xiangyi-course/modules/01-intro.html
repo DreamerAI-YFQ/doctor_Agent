@@ -1,0 +1,31 @@
+<section class="module" id="module-1">
+  <div class="module-content">
+    <h2>1. 乡医智守是做什么的？</h2>
+    <p>想象一下：一位乡村医生面对复杂的病症，只需对着屏幕说出患者的症状。系统会自动提取出“智能药丸（Smart Chips）”，并在后台同时调用<strong>西医和中医的大模型</strong>进行分析，最后给出一份详尽的诊断建议。</p>
+    <p>这不仅仅是一个聊天机器人，它是一个<strong>全栈医疗辅助系统</strong>。它不乱说（通过知识图谱 GraphRAG），且总是让人类医生做最终决定（HITL）。</p>
+    
+    <div class="callout callout-aha">
+      <div class="callout-icon">💡</div>
+      <div class="callout-text">
+        <strong>为什么要了解这个？</strong><br>
+        作为一个“指挥 AI 写代码”的人（Vibe Coder），了解像《乡医智守》这样复杂的系统，能让你在以后让 AI 开发全栈项目时，知道该怎么拆分任务、怎么设计架构。
+      </div>
+    </div>
+
+    <h3>来看一个真实的对话场景</h3>
+    <div class="chat-animation" id="chat-1">
+      <div class="chat-message message-left" data-delay="500">
+        <div class="message-sender">患者/村医</div>
+        <div class="message-bubble">大爷说他头晕，而且有点恶心，早上还吐了一次。</div>
+      </div>
+      <div class="chat-message message-right" data-delay="2000">
+        <div class="message-sender">前端 (Next.js)</div>
+        <div class="message-bubble">提取出症状：[头晕] [恶心] [呕吐]。发送给后端处理...</div>
+      </div>
+      <div class="chat-message message-left" data-delay="4000">
+        <div class="message-sender">AI 智能体 (LangGraph)</div>
+        <div class="message-bubble">西医模型：排查中风风险。<br>中医模型：可能是肝阳上亢。</div>
+      </div>
+    </div>
+  </div>
+</section>

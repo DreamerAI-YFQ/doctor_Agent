@@ -1,0 +1,93 @@
+version: '3.8'
+
+services:
+  neo4j:
+    image: neo4j:5.22-community
+    container_name: xiangyi-neo4j
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-xiangyi_neo4j}
+      NEO4J_PLUGINS: '["apoc", "graph-data-science"]'
+      NEO4J_dbms_memory_heap_initial__size: 2G
+      NEO4J_dbms_memory_heap_max__size: 4G
+      NEO4J_dbms_memory_pagecache_size: 2G
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+      - ./knowledge_base/schemas:/schemas
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    restart: unless-stopped
+
+  vllm-western:
+    image: vllm/vllm-openai:latest
+    container_name: xiangyi-vllm-western
+    runtime: nvidia
+    gpu: '"all"'
+    volumes:
+      - model_weights:/models
+    environment:
+      - VLLM_MODEL=/models/huatuo-gpt2-7b
+      - VLLM_TENSOR_PARALLEL_SIZE=2
+      - VLLM_GPU_MEMORY_UTILIZATION=0.35
+      - VLLM_PORT=8000
+    ports:
+      - "8000:8000"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+
+  vllm-tcm:
+    image: vllm/vllm-openai:latest
+    container_name: xiangyi-vllm-tcm
+    runtime: nvidia
+    gpu: '"all"'
+    volumes:
+      - model_weights:/models
+    environment:
+      - VLLM_MODEL=/models/shizhen-vl-7b
+      - VLLM_TENSOR_PARALLEL_SIZE=2
+      - VLLM_GPU_MEMORY_UTILIZATION=0.35
+      - VLLM_PORT=8001
+    ports:
+      - "8001:8001"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+
+  vllm-asr:
+    image: vllm/vllm-openai:latest
+    container_name: xiangyi-vllm-asr
+    runtime: nvidia
+    gpu: '"all"'
+    volumes:
+      - model_weights:/models
+    environment:
+      - VLLM_MODEL=/models/Qwen3-ASR-0.6B
+      - VLLM_GPU_MEMORY_UTILIZATION=0.5
+      - VLLM_PORT=8002
+    ports:
+      - "8002:8002"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+
+volumes:
+  neo4j_data:
+  neo4j_logs:
+  model_weights:

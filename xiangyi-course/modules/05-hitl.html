@@ -1,0 +1,49 @@
+<section class="module" id="module-5">
+  <div class="module-content">
+    <h2>5. HITL：人类守门员</h2>
+    <p>这个全栈系统最后、也是最核心的设计理念是：<strong>HITL (Human-In-The-Loop，人在环路)</strong>。</p>
+    <p>不管大模型多聪明，医学图谱多精确，最后点击“开方”的，必须是那个人类乡村医生。</p>
+
+    <div class="chat-animation" id="chat-2">
+      <div class="chat-message message-right" data-delay="500">
+        <div class="message-sender">系统 (FastAPI)</div>
+        <div class="message-bubble">医生您好，AI 建议是【清热解毒】，您同意吗？<br><button class="btn btn-primary" style="margin-top: 8px;">✅ 同意</button> <button class="btn" style="margin-top: 8px;">✏️ 修正</button></div>
+      </div>
+      <div class="chat-message message-left" data-delay="3000">
+        <div class="message-sender">村医</div>
+        <div class="message-bubble">点击：【✏️ 修正】<br>不，这个病人脾胃虚寒，不能用清热药。</div>
+      </div>
+      <div class="chat-message message-right" data-delay="5500">
+        <div class="message-sender">模型微调数据收集器 (DB)</div>
+        <div class="message-bubble">已记录下医生的纠错！将作为数据，晚上喂给模型重新训练 (LoRA)。</div>
+      </div>
+    </div>
+
+    <h3>为什么要这么设计？</h3>
+    <div class="translation-block">
+      <div class="code-column">
+        <pre><code class="language-python">
+# backend/app/models/hitl_feedback.py
+class HITLFeedback(Base):
+    id = Column(Integer, primary_key=True)
+    ai_suggestion = Column(Text)
+    doctor_correction = Column(Text)  # 医生纠错的内容
+    is_accepted = Column(Boolean)     # 是否采纳AI建议
+        </code></pre>
+      </div>
+      <div class="english-column">
+        <p><strong>代码大意</strong>：数据库专门建了一张表，用来存 AI 的原话，以及医生修改后的话。</p>
+        <p>有了这些“被医生纠正过”的高质量数据，你以后就能用它们去微调（Fine-tune）你的 AI 模型，让它越来越聪明。这才是 AI 产品的壁垒：<strong>数据飞轮</strong>。</p>
+      </div>
+    </div>
+
+    <div class="callout callout-insight">
+      <div class="callout-icon">🚀</div>
+      <div class="callout-text">
+        <strong>恭喜你！你已经看懂了这个复杂的全栈架构。</strong><br>
+        下次你再让 AI 帮你写复杂应用时，你可以自信地跟它说：“用 Next.js 写前端，用 FastAPI 写后端处理流式输出，并且给我设计一个带 HITL 纠错的数据库表结构。”
+      </div>
+    </div>
+
+  </div>
+</section>

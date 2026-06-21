@@ -1,0 +1,49 @@
+<section class="module" id="module-2">
+  <div class="module-content">
+    <h2>2. 认识系统的“演员” (架构总览)</h2>
+    <p>这个系统并不是一个单体的巨无霸应用，而是像一个精心编排的剧组。每个人都只干自己最擅长的事情。这叫<strong>三层架构</strong>。</p>
+
+    <div class="pattern-card">
+      <div class="pattern-header">
+        <h3 class="pattern-title">前端 (Next.js) - 门面的招待员</h3>
+      </div>
+      <div class="pattern-body">
+        负责听用户说话（Web Audio）、看用户（WebRTC），并把信息展示成好看的卡片。它就像前台，不干脏活累活。
+      </div>
+    </div>
+    
+    <div class="pattern-card">
+      <div class="pattern-header">
+        <h3 class="pattern-title">后端 (FastAPI) - 剧组调度员</h3>
+      </div>
+      <div class="pattern-body">
+        使用 Python 编写，速度极快。它负责把前端的需求分发给后面的各个大模型，就像一个快递中转站。
+      </div>
+    </div>
+
+    <div class="pattern-card">
+      <div class="pattern-header">
+        <h3 class="pattern-title">AI 层 (LangGraph + vLLM + Neo4j) - 幕后专家团</h3>
+      </div>
+      <div class="pattern-body">
+        这里藏着好几个“大模型专家”（西医、中医）。它们通过知识图谱（Neo4j）查找病历，而不是瞎猜。
+      </div>
+    </div>
+
+    <h3>为什么要分这么多层？</h3>
+    <div class="translation-block">
+      <div class="code-column">
+        <pre><code class="language-yaml">
+# docker-compose.gpu.yml
+vllm serve /models/huatuo-gpt2-7b --port 8000
+vllm serve /models/shizhen-vl-7b --port 8001
+        </code></pre>
+      </div>
+      <div class="english-column">
+        <p>这是跑在<strong>昂贵的 GPU 服务器</strong>上的配置。</p>
+        <p><strong>大白话翻译</strong>：因为跑 AI 模型非常费钱和耗性能。如果把前端和 AI 放在一台电脑上，一旦 AI 算不过来，连页面都打不开了！分开的话，前端放便宜的服务器，AI 跑在昂贵的显卡服务器上，既省钱又稳定。</p>
+      </div>
+    </div>
+
+  </div>
+</section>

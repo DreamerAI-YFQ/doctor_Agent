@@ -1,0 +1,283 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>乡医智守 (Village Doctor Smart Guardian) 源码教程</title>
+
+  <!-- Google Fonts: Bricolage Grotesque · DM Sans · JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    :root {
+      --color-accent:       #2A7B9B;
+      --color-accent-hover: #1F6280;
+      --color-accent-light: #E4F2F7;
+      --color-accent-muted: #5A9DB8;
+    }
+  </style>
+
+  <script src="main.js" defer></script>
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <div class="progress-bar" id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+    <div class="nav-inner">
+      <span class="nav-title">乡医智守 (Village Doctor Smart Guardian) 源码教程</span>
+      <div class="nav-dots" id="nav-dots" role="tablist">
+        <button class="nav-dot" data-target="module-1" data-tooltip="乡医智守是做什么的？" role="tab" aria-label="Module 1: 乡医智守是做什么的？"></button>
+        <button class="nav-dot" data-target="module-2" data-tooltip="认识系统的“演员”" role="tab" aria-label="Module 2: 认识系统的“演员”"></button>
+        <button class="nav-dot" data-target="module-3" data-tooltip="数据的流动之旅" role="tab" aria-label="Module 3: 数据的流动之旅"></button>
+        <button class="nav-dot" data-target="module-4" data-tooltip="GraphRAG：拒绝 AI 幻觉" role="tab" aria-label="Module 4: GraphRAG：拒绝 AI 幻觉"></button>
+        <button class="nav-dot" data-target="module-5" data-tooltip="HITL：人类守门员" role="tab" aria-label="Module 5: HITL：人类守门员"></button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- modules/*.html content is assembled here by build.sh -->
+<section class="module" id="module-1">
+  <div class="module-content">
+    <h2>1. 乡医智守是做什么的？</h2>
+    <p>想象一下：一位乡村医生面对复杂的病症，只需对着屏幕说出患者的症状。系统会自动提取出“智能药丸（Smart Chips）”，并在后台同时调用<strong>西医和中医的大模型</strong>进行分析，最后给出一份详尽的诊断建议。</p>
+    <p>这不仅仅是一个聊天机器人，它是一个<strong>全栈医疗辅助系统</strong>。它不乱说（通过知识图谱 GraphRAG），且总是让人类医生做最终决定（HITL）。</p>
+    
+    <div class="callout callout-aha">
+      <div class="callout-icon">💡</div>
+      <div class="callout-text">
+        <strong>为什么要了解这个？</strong><br>
+        作为一个“指挥 AI 写代码”的人（Vibe Coder），了解像《乡医智守》这样复杂的系统，能让你在以后让 AI 开发全栈项目时，知道该怎么拆分任务、怎么设计架构。
+      </div>
+    </div>
+
+    <h3>来看一个真实的对话场景</h3>
+    <div class="chat-animation" id="chat-1">
+      <div class="chat-message message-left" data-delay="500">
+        <div class="message-sender">患者/村医</div>
+        <div class="message-bubble">大爷说他头晕，而且有点恶心，早上还吐了一次。</div>
+      </div>
+      <div class="chat-message message-right" data-delay="2000">
+        <div class="message-sender">前端 (Next.js)</div>
+        <div class="message-bubble">提取出症状：[头晕] [恶心] [呕吐]。发送给后端处理...</div>
+      </div>
+      <div class="chat-message message-left" data-delay="4000">
+        <div class="message-sender">AI 智能体 (LangGraph)</div>
+        <div class="message-bubble">西医模型：排查中风风险。<br>中医模型：可能是肝阳上亢。</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="module" id="module-2">
+  <div class="module-content">
+    <h2>2. 认识系统的“演员” (架构总览)</h2>
+    <p>这个系统并不是一个单体的巨无霸应用，而是像一个精心编排的剧组。每个人都只干自己最擅长的事情。这叫<strong>三层架构</strong>。</p>
+
+    <div class="pattern-card">
+      <div class="pattern-header">
+        <h3 class="pattern-title">前端 (Next.js) - 门面的招待员</h3>
+      </div>
+      <div class="pattern-body">
+        负责听用户说话（Web Audio）、看用户（WebRTC），并把信息展示成好看的卡片。它就像前台，不干脏活累活。
+      </div>
+    </div>
+    
+    <div class="pattern-card">
+      <div class="pattern-header">
+        <h3 class="pattern-title">后端 (FastAPI) - 剧组调度员</h3>
+      </div>
+      <div class="pattern-body">
+        使用 Python 编写，速度极快。它负责把前端的需求分发给后面的各个大模型，就像一个快递中转站。
+      </div>
+    </div>
+
+    <div class="pattern-card">
+      <div class="pattern-header">
+        <h3 class="pattern-title">AI 层 (LangGraph + vLLM + Neo4j) - 幕后专家团</h3>
+      </div>
+      <div class="pattern-body">
+        这里藏着好几个“大模型专家”（西医、中医）。它们通过知识图谱（Neo4j）查找病历，而不是瞎猜。
+      </div>
+    </div>
+
+    <h3>为什么要分这么多层？</h3>
+    <div class="translation-block">
+      <div class="code-column">
+        <pre><code class="language-yaml">
+# docker-compose.gpu.yml
+vllm serve /models/huatuo-gpt2-7b --port 8000
+vllm serve /models/shizhen-vl-7b --port 8001
+        </code></pre>
+      </div>
+      <div class="english-column">
+        <p>这是跑在<strong>昂贵的 GPU 服务器</strong>上的配置。</p>
+        <p><strong>大白话翻译</strong>：因为跑 AI 模型非常费钱和耗性能。如果把前端和 AI 放在一台电脑上，一旦 AI 算不过来，连页面都打不开了！分开的话，前端放便宜的服务器，AI 跑在昂贵的显卡服务器上，既省钱又稳定。</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+<section class="module" id="module-3">
+  <div class="module-content">
+    <h2>3. 数据的流动之旅</h2>
+    <p>这个系统里最有意思的，是它的数据交流方式。</p>
+    <p>想象一个场景：当你打给客服热线，不是等他们把所有结果查完再说话，而是那边一边查，一边对你说：“嗯...等一下...好，我找到了第一条...第二条...”。这叫<strong>流式输出 (Stream)</strong>。</p>
+
+    <div class="flow-animation" id="flow-1" data-steps='[
+      {"from": "Frontend", "to": "FastAPI", "label": "WebSocket 发送语音音频", "color": "#2A7B9B"},
+      {"from": "FastAPI", "to": "ASR", "label": "音频转文字", "color": "#D94F30"},
+      {"from": "ASR", "to": "LangGraph", "label": "文字内容：头晕恶心", "color": "#2D8B55"},
+      {"from": "LangGraph", "to": "FastAPI", "label": "西医+中医并行分析...", "color": "#D4A843"},
+      {"from": "FastAPI", "to": "Frontend", "label": "SSE 实时把打字机效果发给用户", "color": "#2A7B9B"}
+    ]'>
+      <div class="flow-actors">
+        <div class="flow-actor" id="actor-Frontend">Frontend (Next.js)</div>
+        <div class="flow-actor" id="actor-FastAPI">FastAPI Backend</div>
+        <div class="flow-actor" id="actor-ASR">ASR (语音识别)</div>
+        <div class="flow-actor" id="actor-LangGraph">LangGraph (AI 专家)</div>
+      </div>
+      <div class="flow-lines"></div>
+      <div class="flow-packets"></div>
+      <div class="flow-controls">
+        <button class="btn btn-primary flow-play">播放动画</button>
+      </div>
+    </div>
+
+    <h3>为什么有两种连接方式？</h3>
+    <p>你可能会奇怪，为什么系统里既有 <strong>WebSocket (WS)</strong> 又有 <strong>Server-Sent Events (SSE)</strong>？</p>
+
+    <div class="translation-block">
+      <div class="code-column">
+        <pre><code class="language-typescript">
+// 前端代码示例
+const ws = new WebSocket('ws://localhost:8080/ws');
+ws.send(audioData); // 向上发送语音
+
+const eventSource = new EventSource('/api/stream');
+eventSource.onmessage = (e) => {
+  renderText(e.data); // 接收大模型的回复
+};
+        </code></pre>
+      </div>
+      <div class="english-column">
+        <p><strong>WebSocket (双向对讲机)</strong>：前端源源不断地往上传麦克风录音。</p>
+        <p><strong>SSE (单向大喇叭)</strong>：后端把大模型生成的文字，像打字机一样一个字一个字地推送给前端显示。</p>
+        <p>让 AI 给你写代码时，如果只是大模型输出文字，让 AI 用 <code>SSE</code>。如果要实时传音频、视频流，一定要让 AI 用 <code>WebSocket</code>。</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+<section class="module" id="module-4">
+  <div class="module-content">
+    <h2>4. GraphRAG：拒绝 AI 幻觉</h2>
+    <p>医疗系统最怕什么？——大模型“一本正经地胡说八道”。</p>
+    <p>为了让 AI 靠谱，系统用了 <strong>GraphRAG (图谱增强生成)</strong> 技术。AI 在回答问题前，必须先去“翻医书”。而这本医书，存在一个叫 <strong>Neo4j</strong> 的图数据库里。</p>
+
+    <div class="callout callout-insight">
+      <div class="callout-icon">🔍</div>
+      <div class="callout-text">
+        <strong>图数据库有什么不一样？</strong><br>
+        传统数据库（如 MySQL）存的是“表格”，像 Excel。<br>
+        图数据库（Neo4j）存的是“关系网”，像思维导图：【感冒】->导致->【咳嗽】。
+      </div>
+    </div>
+
+    <div class="translation-block">
+      <div class="code-column">
+        <pre><code class="language-cypher">
+// Neo4j 图数据库查询语言
+MATCH (s:Symptom {name: '头晕'})-[:INDICATES]->(d:Disease)
+WHERE d.severity = 'RedFlag'
+RETURN d.name, d.treatment
+        </code></pre>
+      </div>
+      <div class="english-column">
+        <p><strong>Cypher 查询语句</strong>：大白话解释就是：“给我找出所有跟‘头晕’相关的、且危险等级是‘红色警报’的疾病和治疗方案。”</p>
+        <p>大模型拿着这句话去数据库里一查，查出来真正的医学知识后，再把知识翻译成温柔的话告诉村医，这样就绝不会瞎编乱造了。</p>
+      </div>
+    </div>
+
+    <div class="quiz" id="quiz-1">
+      <div class="quiz-question">
+        <h4 class="quiz-title">小测验：你要做一个能分析公司里“谁是关键人物（比如 A认识B，B是C的老板）”的 AI，你应该让 AI 搭配什么数据库？</h4>
+        <div class="quiz-options">
+          <label class="quiz-option">
+            <input type="radio" name="q1" value="a">
+            <span class="quiz-option-text">MySQL (关系型数据库)</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="q1" value="b" data-correct="true">
+            <span class="quiz-option-text">Neo4j (图数据库)</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="q1" value="c">
+            <span class="quiz-option-text">Redis (缓存数据库)</span>
+          </label>
+        </div>
+        <div class="quiz-feedback">
+          <p class="quiz-feedback-correct">🎉 答对啦！处理“A认识B，B管C”这种复杂关系网络，正是图数据库的强项。</p>
+          <p class="quiz-feedback-incorrect">❌ 不对哦。虽然 MySQL 也能存，但你要写极其复杂的“连表查询”，而图数据库天生就是为了处理这种“关系网”设计的。</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<section class="module" id="module-5">
+  <div class="module-content">
+    <h2>5. HITL：人类守门员</h2>
+    <p>这个全栈系统最后、也是最核心的设计理念是：<strong>HITL (Human-In-The-Loop，人在环路)</strong>。</p>
+    <p>不管大模型多聪明，医学图谱多精确，最后点击“开方”的，必须是那个人类乡村医生。</p>
+
+    <div class="chat-animation" id="chat-2">
+      <div class="chat-message message-right" data-delay="500">
+        <div class="message-sender">系统 (FastAPI)</div>
+        <div class="message-bubble">医生您好，AI 建议是【清热解毒】，您同意吗？<br><button class="btn btn-primary" style="margin-top: 8px;">✅ 同意</button> <button class="btn" style="margin-top: 8px;">✏️ 修正</button></div>
+      </div>
+      <div class="chat-message message-left" data-delay="3000">
+        <div class="message-sender">村医</div>
+        <div class="message-bubble">点击：【✏️ 修正】<br>不，这个病人脾胃虚寒，不能用清热药。</div>
+      </div>
+      <div class="chat-message message-right" data-delay="5500">
+        <div class="message-sender">模型微调数据收集器 (DB)</div>
+        <div class="message-bubble">已记录下医生的纠错！将作为数据，晚上喂给模型重新训练 (LoRA)。</div>
+      </div>
+    </div>
+
+    <h3>为什么要这么设计？</h3>
+    <div class="translation-block">
+      <div class="code-column">
+        <pre><code class="language-python">
+# backend/app/models/hitl_feedback.py
+class HITLFeedback(Base):
+    id = Column(Integer, primary_key=True)
+    ai_suggestion = Column(Text)
+    doctor_correction = Column(Text)  # 医生纠错的内容
+    is_accepted = Column(Boolean)     # 是否采纳AI建议
+        </code></pre>
+      </div>
+      <div class="english-column">
+        <p><strong>代码大意</strong>：数据库专门建了一张表，用来存 AI 的原话，以及医生修改后的话。</p>
+        <p>有了这些“被医生纠正过”的高质量数据，你以后就能用它们去微调（Fine-tune）你的 AI 模型，让它越来越聪明。这才是 AI 产品的壁垒：<strong>数据飞轮</strong>。</p>
+      </div>
+    </div>
+
+    <div class="callout callout-insight">
+      <div class="callout-icon">🚀</div>
+      <div class="callout-text">
+        <strong>恭喜你！你已经看懂了这个复杂的全栈架构。</strong><br>
+        下次你再让 AI 帮你写复杂应用时，你可以自信地跟它说：“用 Next.js 写前端，用 FastAPI 写后端处理流式输出，并且给我设计一个带 HITL 纠错的数据库表结构。”
+      </div>
+    </div>
+
+  </div>
+</section>
+  </main>
+
+</body>
+</html>

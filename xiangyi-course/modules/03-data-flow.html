@@ -1,0 +1,51 @@
+<section class="module" id="module-3">
+  <div class="module-content">
+    <h2>3. 数据的流动之旅</h2>
+    <p>这个系统里最有意思的，是它的数据交流方式。</p>
+    <p>想象一个场景：当你打给客服热线，不是等他们把所有结果查完再说话，而是那边一边查，一边对你说：“嗯...等一下...好，我找到了第一条...第二条...”。这叫<strong>流式输出 (Stream)</strong>。</p>
+
+    <div class="flow-animation" id="flow-1" data-steps='[
+      {"from": "Frontend", "to": "FastAPI", "label": "WebSocket 发送语音音频", "color": "#2A7B9B"},
+      {"from": "FastAPI", "to": "ASR", "label": "音频转文字", "color": "#D94F30"},
+      {"from": "ASR", "to": "LangGraph", "label": "文字内容：头晕恶心", "color": "#2D8B55"},
+      {"from": "LangGraph", "to": "FastAPI", "label": "西医+中医并行分析...", "color": "#D4A843"},
+      {"from": "FastAPI", "to": "Frontend", "label": "SSE 实时把打字机效果发给用户", "color": "#2A7B9B"}
+    ]'>
+      <div class="flow-actors">
+        <div class="flow-actor" id="actor-Frontend">Frontend (Next.js)</div>
+        <div class="flow-actor" id="actor-FastAPI">FastAPI Backend</div>
+        <div class="flow-actor" id="actor-ASR">ASR (语音识别)</div>
+        <div class="flow-actor" id="actor-LangGraph">LangGraph (AI 专家)</div>
+      </div>
+      <div class="flow-lines"></div>
+      <div class="flow-packets"></div>
+      <div class="flow-controls">
+        <button class="btn btn-primary flow-play">播放动画</button>
+      </div>
+    </div>
+
+    <h3>为什么有两种连接方式？</h3>
+    <p>你可能会奇怪，为什么系统里既有 <strong>WebSocket (WS)</strong> 又有 <strong>Server-Sent Events (SSE)</strong>？</p>
+
+    <div class="translation-block">
+      <div class="code-column">
+        <pre><code class="language-typescript">
+// 前端代码示例
+const ws = new WebSocket('ws://localhost:8080/ws');
+ws.send(audioData); // 向上发送语音
+
+const eventSource = new EventSource('/api/stream');
+eventSource.onmessage = (e) => {
+  renderText(e.data); // 接收大模型的回复
+};
+        </code></pre>
+      </div>
+      <div class="english-column">
+        <p><strong>WebSocket (双向对讲机)</strong>：前端源源不断地往上传麦克风录音。</p>
+        <p><strong>SSE (单向大喇叭)</strong>：后端把大模型生成的文字，像打字机一样一个字一个字地推送给前端显示。</p>
+        <p>让 AI 给你写代码时，如果只是大模型输出文字，让 AI 用 <code>SSE</code>。如果要实时传音频、视频流，一定要让 AI 用 <code>WebSocket</code>。</p>
+      </div>
+    </div>
+
+  </div>
+</section>

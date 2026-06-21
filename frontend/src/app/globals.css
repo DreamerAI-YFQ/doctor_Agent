@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #fdf2e9;
+  --color-foreground: #1c1c1c;
+  --color-card: #ffffff;
+  --color-card-foreground: #1c1c1c;
+  --color-primary: #2563eb;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #f0e6d8;
+  --color-secondary-foreground: #1c1c1c;
+  --color-muted: #e8ddd0;
+  --color-muted-foreground: #5c5144;
+  --color-accent: #f59e0b;
+  --color-accent-foreground: #1c1c1c;
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #d4c4b0;
+  --color-ring: #2563eb;
+  --radius-lg: 12px;
+  --radius-md: 8px;
+  --radius-sm: 6px;
+  --font-sans: "system-ui", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --font-mono: "Consolas", "Courier New", monospace;
+}
+
+@layer base {
+  :root {
+    --background: var(--color-background);
+    --foreground: var(--color-foreground);
+    --card: var(--color-card);
+    --card-foreground: var(--color-card-foreground);
+    --primary: var(--color-primary);
+    --primary-foreground: var(--color-primary-foreground);
+    --secondary: var(--color-secondary);
+    --secondary-foreground: var(--color-secondary-foreground);
+    --muted: var(--color-muted);
+    --muted-foreground: var(--color-muted-foreground);
+    --accent: var(--color-accent);
+    --accent-foreground: var(--color-accent-foreground);
+    --destructive: var(--color-destructive);
+    --destructive-foreground: var(--color-destructive-foreground);
+    --border: var(--color-border);
+    --ring: var(--color-ring);
+    --radius-lg: var(--radius-lg);
+    --radius-md: var(--radius-md);
+    --radius-sm: var(--radius-sm);
+  }
+
+  html {
+    font-size: 18px;
+  }
+
+  body {
+    font-size: 1.222rem;
+    line-height: 1.6;
+    color: var(--foreground);
+    background-color: var(--background);
+    font-family: var(--font-sans);
+  }
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 700;
+  }
+
+  h2 {
+    font-size: 1.667rem;
+    font-weight: 600;
+  }
+
+  h3 {
+    font-size: 1.333rem;
+    font-weight: 600;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-size: 1rem;
+    min-height: 44px;
+  }
+}
+
+@layer utilities {
+  .btn-primary {
+    min-height: 56px;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-lg);
+    font-weight: 600;
+    font-size: 1.111rem;
+  }
+
+  .btn-secondary {
+    min-height: 56px;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-lg);
+    font-weight: 500;
+    font-size: 1rem;
+  }
+
+  .input-accessible {
+    min-height: 56px;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-lg);
+    font-size: 1.111rem;
+    border: 2px solid var(--color-border);
+    background-color: var(--color-card);
+  }
+
+  .input-accessible:focus {
+    outline: 3px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  .card-accessible {
+    border-radius: var(--radius-lg);
+    border: 2px solid var(--color-border);
+    background-color: var(--color-card);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  .chip-accessible {
+    min-height: 48px;
+    padding: 0.5rem 1.25rem;
+    border-radius: 9999px;
+    font-size: 1rem;
+    font-weight: 500;
+    border: 2px solid var(--color-border);
+    background-color: var(--color-card);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .chip-accessible:hover {
+    background-color: var(--color-secondary);
+    border-color: var(--color-primary);
+  }
+
+  .chip-accessible:active {
+    transform: scale(0.97);
+  }
+}

@@ -1,0 +1,437 @@
+\documentclass[a4paper, 12pt]{ctexart}
+\usepackage{geometry}
+\geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+\usepackage{tabularx}
+\usepackage{hyperref}
+\hypersetup{hidelinks} % 隐藏所有超链接的红框，但保留点击跳转功能
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{array}
+\usepackage{fontspec}
+\usepackage{tocloft}
+\usepackage{setspace}
+\usepackage{graphicx} % 引入插入图片的宏包
+\usepackage{float}    % 提供精确的图片位置控制
+\usepackage{booktabs} % 制作真正优美三线表的宏包
+\usepackage{caption}  % 用于自定义图表标题格式
+\usepackage{arydshln} % 负责绘制虚线的宏包
+
+
+% --- 设置图表标题格式：去掉冒号，用空格隔开，且表格按章节编号 ---
+\DeclareCaptionFont{songti}{\songti}
+\DeclareCaptionFont{wuhao}{\zihao{5}}
+\captionsetup[table]{labelsep=quad, font={songti, wuhao}, skip=5pt}
+\captionsetup[figure]{labelsep=quad, font={songti, wuhao}, skip=5pt} % 顺便把图片的标题也统一为宋体五号
+\renewcommand{\thetable}{\arabic{section}-\arabic{table}}
+\renewcommand{\thefigure}{\arabic{section}-\arabic{figure}} % 图片也按章节编号
+
+% 全局英文字体设置为 Times New Roman
+\setmainfont{Times New Roman}
+
+% --- 设置全局页眉页脚 ---
+\pagestyle{fancy}
+\setlength{\headheight}{14.5pt}
+\fancyhf{}
+\chead{\color{gray} \zihao{-5}\songti 乡医智守}
+\renewcommand{\headrulewidth}{0.5pt}
+\cfoot{\zihao{-5}\thepage}
+
+% --- 目录格式自定义 (tocloft) ---
+\renewcommand{\cfttoctitlefont}{\zihao{2}\songti\bfseries}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{1em}
+\renewcommand{\cftdotsep}{1.5}
+\renewcommand{\cftsecfont}{\zihao{5}\songti\bfseries}
+\renewcommand{\cftsecpagefont}{\zihao{5}\bfseries}
+\renewcommand{\cftsecleader}{\bfseries\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecfont}{\zihao{5}\songti}
+\renewcommand{\cftsubsecpagefont}{\zihao{5}}
+\setlength{\cftbeforesecskip}{0pt}
+% --- 新增：设置三级标题在目录中的字体为宋体五号 ---
+\renewcommand{\cftsubsubsecfont}{\zihao{5}\songti}
+\renewcommand{\cftsubsubsecpagefont}{\zihao{5}}
+% 顺便设置一下三级标题的缩进和编号宽度，防止与文字重叠
+\setlength{\cftsubsubsecindent}{4.3em}
+\setlength{\cftsubsubsecnumwidth}{3.0em}
+\setlength{\cftbeforesubsecskip}{0pt}
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsecnumwidth}{1.8em}
+\setlength{\cftsubsecindent}{1.8em}
+\setlength{\cftsubsecnumwidth}{2.5em}
+
+% --- 正文各级标题格式全局重定义 (ctexset) ---
+\ctexset{
+    section = {
+        format = \raggedright\zihao{3}\songti\bfseries,
+        name = {,},
+        number = \arabic{section},
+        aftername = \hspace{0.5em},
+        beforeskip = 1.5ex,
+        afterskip = 1.5ex
+    },
+    subsection = {
+        format = \raggedright\zihao{4}\songti\bfseries,
+        name = {,},
+        number = \arabic{section}.\arabic{subsection},
+        aftername = \hspace{0.5em},
+        beforeskip = 1ex,
+        afterskip = 1ex
+    },
+    subsubsection = {
+        format = \raggedright\zihao{5}\songti\bfseries,
+        name = {,},
+        number = \arabic{section}.\arabic{subsection}.\arabic{subsubsection},
+        aftername = \hspace{0.5em},
+        beforeskip = 0.8ex,
+        afterskip = 0.8ex
+    }
+}
+
+\begin{document}
+
+% ==========================================
+% 前言部分（封面、目录、历史）：使用大写罗马数字
+% ==========================================
+\pagenumbering{Roman}
+\setcounter{page}{1}
+
+% --- 1. 封面 ---
+\begin{center}
+    \vspace*{1cm}
+    
+    {\Huge \textbf{第八届中国研究生人工智能创新大赛}} \\
+    
+    \vspace{9cm}
+    
+    % --- 修改点：去掉了“颐年康伴”，精简了后缀，断句更平衡 ---
+    {\zihao{-2}\songti\bfseries [乡医智守——基于多模态大模型与} \\
+    \vspace{0.2cm}
+    {\zihao{-2}\songti\bfseries 图谱推理的基层中西医辅诊平台]} \\
+    
+    \vspace{0.8cm}
+    
+    {\zihao{-2}\songti\bfseries 项目文档} \\
+    \vspace{0.2cm}
+    % --- 修改点：把 0.0 改成了看起来更正式的 V1.0 ---
+    {\zihao{-4}\bfseries [V1.0]} \\ 
+    
+    \vspace{2cm}
+    
+    {\zihao{-4}\bfseries [2026.03.19]} \\
+    \vspace{0.1cm}
+    {\zihao{-4}\songti\bfseries [逐浪而行]} \\
+    \vspace{0.1cm}
+    {\zihao{-4}\songti\bfseries [开放命题 $\cdot$ 应用创意类]} \\
+    
+\end{center}
+\newpage
+
+% --- 2. 目录 ---
+\tableofcontents
+\newpage
+
+% --- 3. 记录更改历史 ---
+\begin{center}
+   \textbf{{\zihao{3}\songti 记录更改历史}} \\
+    \vspace{0.5cm}
+
+    \renewcommand{\arraystretch}{1.45}
+    
+    {\zihao{5}\songti
+    \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}X|>{\centering\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{2.8cm}|>{\centering\arraybackslash}p{2.8cm}|}
+        \hline
+        \textbf{序号} & \textbf{更改原因} & \textbf{版本} & \textbf{作者} & \textbf{更改日期} & \textbf{备\quad 注} \\ \hline
+        1&初赛项目搭建&V1.0&XXX&2026.6.1&无 \\ \hline
+        & & & & & \\ \hline
+        & & & & & \\ \hline
+    \end{tabularx}
+    }
+\end{center}
+\newpage
+
+% ==========================================
+% 正文部分：切回阿拉伯数字并重置为 1
+% ==========================================
+\pagenumbering{arabic}
+\setcounter{page}{1}   
+
+% 正文全局格式设定
+\setstretch{1.5} % 1.5倍行距
+\zihao{5}\songti % 宋体五号
+\setlength{\parindent}{2em} % 段首缩进2字符
+\setlength{\parskip}{0pt} % 段落间距设为0
+
+\section{项目概况}
+
+\subsection{背景和基础}
+\subsubsection{项目背景}
+当前，我国已进入“十五五”规划开局之年。在“人工智能+”行动的战略部署下，民生福祉被置于优先发展的位置。根据《十五五规划》中关于“创造美好数智生活”的明确导向，国家正大力拓展数智技术在医疗、养老等领域的融合应用。规划特别指出，要“有序推动数智技术在辅助诊疗、精准医疗、健康管理、医保服务、养老助残等场景的应用”，并“积极探索运用数智技术提高基层医疗服务能力……助力基本公共服务均等化”\hyperlink{ref1}{$^{[1]}$}。与此同时，积极应对人口老龄化上升为国家战略，据全国老龄工作委员会办公室预测，“十五五”时期我国将整体进入重度老龄化社会，老年健康服务需求与供给之间的矛盾日益凸显\hyperlink{ref2}{$^{[2]}$}。
+
+这一战略布局，让我们开始思考智能辅助诊疗如何真正落地基层？然而，政策愿景与基层现实之间仍存在巨大鸿沟。在我国广大农村地区，“一村一医”甚至“多村一医”现象普遍存在。一位乡村医生往往要承担成百上千位常住老人及慢性病患者的日常健康管理，他们手中的工具却依然是传统的听诊器和血压计，知识更新主要依靠零星的培训和多年积累的经验。面对老人复杂的症状描述和模糊的健康诉求，乡村医生常常陷入“想帮忙却帮不上”的无力感。而老人们或出于节俭、或由于交通不便，小病拖成大病、慢病缺乏管理的情况屡见不鲜。这种“基层医疗神经末梢”的薄弱，正是“提高基层医疗服务能力”这一政策导向所要破解的现实难题。
+
+本项目的灵感，正源于对这一时代命题的回应和对基层现实的切身体察。2025年暑期，团队成员在参与西北某乡村的志愿服务活动中，有机会深入了解了当地村卫生室的日常运行状况。在与一位乡村医生的交流中，我们了解到该村常住人口以老年人为主，而村卫生室仅有一名医生负责百余位老人的日常健康咨询。由于缺乏辅助诊疗工具，医生在面对复杂症状时往往难以做出准确判断，而受限于交通和经济条件，老人们也较少主动前往上级医院就诊。这一现象并非个例。国家卫生健康委员会发布的公开数据显示，截至2024年底，我国仍有大量行政村仅配备1名乡村医生，其中相当一部分地区面临乡村医生老龄化、知识结构更新缓慢等突出问题\hyperlink{ref3}{$^{[3]}$}。与此同时，我国老年人常见病、多发病的早期筛查和健康管理需求呈持续快速增长态势，基层医疗服务能力与老年健康需求的供需矛盾进一步加剧\hyperlink{ref4}{$^{[4]}$}。
+
+基于上述思考，我们提出了“乡医智守·颐年康伴”项目。该项目以乡村医生和老年人为核心服务对象，仅需一台配备摄像头与麦克风的普通电脑，即可实现对老年人舌苔、咽喉等部位的图像分析，以及对症状描述的语音理解。系统融合中医辨证与西医风险筛查，能够辅助乡村医生完成常见老年病的初步诊断与健康评估，并生成可解释的调理建议。项目旨在以极低的硬件成本，将人工智能引入基层医疗场景，让乡村医生在面对复杂症状时拥有“AI智囊团”的支撑，让老年人足不出村即可获得便捷、智能的健康筛查服务。这不仅是对数智技术在“辅助诊疗、养老助残”等场景应用的生动实践，更是以科技向善的力量，切实助力“基本公共服务均等化”，让“美好数智生活”真正惠及每一个乡村角落。
+
+% --- 插入场景图 ---
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{1.png}
+    \vspace{0.2cm} % 将负值改为正值，数值越大，间距越开
+    \caption{“乡医智守·颐年康伴”系统基层适老型应用场景示意图}
+    \label{fig:scenario}
+\end{figure}
+
+\subsubsection{研究内容}
+本项目的核心研究内容围绕“基层适老型多模态中西医健康筛查系统”展开。针对乡村场景算力弱、网络差的客观痛点，项目采用“云-边协同”的分布式架构，明确“终端轻量采集交互，云端重载计算推理”的功能边界。技术层面深度融合\textbf{中西医双轨解耦大模型}、\textbf{双重 GraphRAG 多跳推理}与多智能体编排，紧扣“乡村医生辅助开方”与“老年人适老义诊”两大核心场景，开展以下五项关键技术研究，全面打通“问诊-排雷-辨证-开方-反馈”的业务闭环：
+
+（1）面向适老场景的多模态体征智能采集与非标数据预处理研究
+
+针对基层终端硬件老旧及老年群体表达痛点，研发轻量级端侧交互与采集模块。重点攻克适老化语音降噪与方言意图提取，并创新引入动态生成的“智能快捷回复（Smart Chips）”以降低交互门槛；针对基层低分辨率摄像头获取的非标影像，研发视觉引导机制（拍摄角度提示与质量校验）。端侧不执行重载推理，仅完成数据的标准化转换与降噪去冗余，以极低资源消耗保障高信噪比多模态数据稳定上传。
+
+（2）基于单卡算力的“中西医双轨解耦”大模型协同部署与微调研究
+
+摒弃传统单一医疗大模型强行融合中西医体系易引发的“知识污染”与“模态竞争”，在云端创新构建“中西医双轨解耦”的双基座架构。选用轻量级多模态模型（如 Shizhen-VL）作为中医感知专家，利用 LoRA 技术针对基层非标影像进行特征提取与辨证微调；同步部署纯文本医学模型（如 HuatuoGPT/Qwen-Medical）作为西医风控专家。重点研究基于 vLLM 等高吞吐框架的单卡（A100 80G）双模型显存优化与异步加载策略，实现极低算力成本下的高精度双脑协同。
+
+（3）基于“双重 GraphRAG”的中西医并行推理与绝对防幻觉研究
+
+突破单点检索与大模型固有的医疗幻觉局限，在底层构建平行的“西医基层临床指南”与“中医循证经典方剂”双知识图谱。研究基于实体抽取的动态子图（Subgraph）实时生成技术。在业务流中，西医智能体率先通过西医图谱排查急重症“红旗征象（Red Flags）”实现绝对风控；中医智能体随后通过中医图谱进行辨证论治。系统输出必须严格遵循图谱可视化的多跳循证路径，实现对乡医诊疗思维的“白盒化”反哺与医疗安全的硬核兜底。
+
+（4）驱动双轨会诊闭环的医疗多智能体（Multi-Agent）编排研究
+
+设计并部署基于云端的医疗智能体集群，通过底层大模型的 Function Calling 能力驱动跨模型业务流转。构建包含导诊总控、多轮问询、西医风控、中医多模态与综合开方等 5 个专属 Agent 角色。重点突破智能体的“多轮动态追问”能力与“中西医共识决策”机制，建立基于任务优先级（西医保命排雷优先，中医辨证调理在后）的状态机调度协议，统筹双基座大模型的算力调用，实现自动化、高安全的联合会诊工作流。
+
+（5）基于 Human-in-the-Loop 的云边通信优化与自进化数据飞轮研究
+
+构建适配基层弱网环境的分布式系统架构，优化多模态数据的异步加密传输机制。在应用闭环末端，创新性引入 Human-in-the-Loop（HITL）机制，开发面向乡村医生的极简“一键纠错与处方复核”接口。将乡医对 AI 诊断结论（中西医标签修正、方剂增减）的反馈经端侧脱敏后静默收集。依托直接偏好优化（DPO）或增量 LoRA 训练，驱动云端双基座模型在特定临床场景下的持续自进化，构建起低成本、高收益的医疗专病数据飞轮。
+
+\subsubsection{团队构成}
+（1）参赛成员
+
+本项目团队的参赛成员如表\ref{tab:team_members}所示。本团队成员的研究方向高度聚焦于新一代人工智能核心技术，涵盖高效AI系统架构设计、多模态大模型微调以及知识图谱检索增强技术。团队成员不仅具备过硬的工程实践能力，更在核心技术领域保持着敏锐的学术前沿洞察，相关底层技术成果正积极向人工智能领域的国际顶级学术会议冲刺。这种“产学研”结合的背景，是本项目技术先进性与可行性的重要保障。同时，本团队成员拥有极其丰富的实战与竞赛经验，在全国研究生数学建模竞赛、“互联网+”等国家级赛事中斩获佳绩。结合人均参与科研项目两项以上的经历，这种极强的团队战斗力与默契配合，将有力推动本项目在基层医疗辅助开方场景下的创新设计与最终落地。
+
+% --- 团队成员表 ---
+\begin{table}[H]
+    \centering
+    \caption{团队成员介绍}
+    \label{tab:team_members}
+    \renewcommand{\arraystretch}{1.2} % 稍微增加行高，视觉上更舒适
+    % 使用 m 格式确保上下居中，\centering 确保左右居中，注入宋体五号
+    \begin{tabular}{>{\centering\arraybackslash\zihao{5}\songti}m{1.2cm} >{\centering\arraybackslash\zihao{5}\songti}m{2cm} >{\centering\arraybackslash\zihao{5}\songti}m{2.5cm} >{\centering\arraybackslash\zihao{5}\songti}m{4.5cm}}
+        \toprule[1.5pt] 
+        序号 & 姓名 & 学历 & 研究方向 \\
+        \midrule[0.75pt] 
+        1 & XXX & 硕士研究生 & 高效人工智能系统架构 \\
+        2 & XXX & 硕士研究生 & 基于图谱的检索增强生成 \\
+        3 & XXX & 硕士研究生 & 病变图像分割与检测算法 \\
+        \bottomrule[1.5pt] 
+    \end{tabular}
+\end{table}
+
+（2）指导教师（未定）
+
+\subsubsection{已有基础}
+
+本项目的核心技术（涵盖多模态大模型微调、知识图谱多跳推理与云边协作架构）已具备扎实的前期工作基础。目前，团队与本项目相关的核心算法撰写的三篇高水平学术论文已完成系统性实验论证，正处于顶级学术会议或期刊的审稿阶段；同时，针对系统的核心装置与处理方法，团队已提交多项专利申请。具体科研成果如表\ref{tab:team_achievements}所示，团队成员均为核心贡献者。这些扎实的前期研究，为本项目在基层医疗场景下的技术先进性、合规性与工程落地提供了全方位的算法储备与知识产权支撑。
+
+% --- 团队成员相关成果表（增加软著 + 像素级全居中版） ---
+\begin{table}[H]
+    \centering
+    \caption{团队成员相关成果}
+    \label{tab:team_achievements}
+    % 定义垂直支柱：控制行高并实现像素级上下对齐补偿
+    \newcommand{\vstrut}{\rule[-1.2ex]{0pt}{2.8ex}} 
+    
+    \renewcommand{\arraystretch}{1.0} % 依靠 vstrut 控制间距
+
+    % 设置虚线样式
+    \setlength{\dashlinedash}{2pt}
+    \setlength{\dashlinegap}{2pt}
+
+    % 保持之前的完美比例：1.2 | 2 | 7.6 | 3.2
+    \begin{tabular}{>{\centering\arraybackslash\zihao{5}\songti}m{1.2cm} >{\centering\arraybackslash\zihao{5}\songti}m{2cm} >{\centering\arraybackslash\zihao{5}\songti}m{7.6cm} >{\centering\arraybackslash\zihao{5}\songti}m{3.2cm}}
+        \toprule[1.5pt] 
+        \multicolumn{1}{c}{\zihao{5}\songti 序号} & \multicolumn{1}{c}{\zihao{5}\songti 成果形式} & \multicolumn{1}{c}{\zihao{5}\songti 标\quad 题} & \multicolumn{1}{c}{\zihao{5}\songti 当前状态} \\
+        \midrule[0.75pt] 
+        1 & \vstrut 论文 & IDAR-Graph: Intent-Driven Attention-Enhanced Reasoning over Knowledge Graphs for Multi-Hop Question Answering & NeurIPS（审稿中） \\
+        \hdashline 
+        2 & \vstrut 论文 & SpectraDyN: An Adaptive Spectral-Temporal Framework for Dynamic Graph Link Prediction & SCI（二审） \\
+        \hdashline 
+        3 & \vstrut 论文 & UNet-Based Approach for Leaf Lesion Segmentation Using Attention Mechanisms & EI（二审） \\
+        \hdashline 
+        4 & \vstrut 专利 & 一种基于云边协作架构的基层多模态健康筛查装置及方法 & 已受理 \\
+        \hdashline 
+        5 & \vstrut 专利 & 基于 GraphRAG 与多智能体协同的中西医辅助开方决策系统 & 已受理 \\
+        \hdashline 
+        6 & \vstrut 软著 & 乡医智守——基层中西医辅助诊疗与健康管理平台 V1.0 & 已申报 \\
+        \bottomrule[1.5pt] 
+    \end{tabular}
+\end{table}
+后续插图材料
+\subsection{场景和价值}
+本项目的核心立意在于打破传统优质医疗资源难以触达基层的壁垒，通过“极轻量交互终端+云端感知认知双引擎”的架构模式，将前沿的异质大模型协同训练与图谱推理技术，转化为乡村场景下“听得懂方言、看得清非标影像、会自主进化”的切实医疗生产力。
+
+\subsubsection{应用场景}
+针对基层医疗环境的特殊硬件条件与老年群体的实际需求，本项目重点切入以下两大核心场景：
+
+（1）乡村卫生室“人机协同”辅助诊疗与数据飞轮构建
+面对乡村医生老龄化及全科辨证经验不足的现状，本系统化身为乡医身边的“全科+专科AI智囊”。在日常接诊中，系统不仅能精准转写方言主诉，问诊智能体还会基于中西医鉴别诊断逻辑发起“多轮动态追问”，深挖病史。随后，系统引导乡医完成患者舌面与咽喉的影像捕捉，云端的“感知-认知双引擎”（基于 Shizhen-VL 等的异质协同调优）迅速提取多模态体征，并基于 GraphRAG 输出白盒化的循证处方。更重要的是，乡医可通过极简的HITL（人机环路）接口对 AI 诊断进行一键纠错，在日常接诊中无感完成高质量偏好数据的沉淀，驱动大模型的持续自进化。
+
+（2）偏远地区适老化慢病筛查与日常随访
+在“数智养老”趋势下，本系统可灵活部署于村委会或流动义诊车。针对老年人“看不清屏幕、不会打字、表达模糊”等交互痛点，系统不仅提供语音唤醒，还在交互界面创新引入了“智能快捷回复（Smart Chips）”以降低交互门槛。依托感知模型对基层暗光、模糊等非标影像的极强鲁棒性，老人在极简引导下即可高精度完成咽喉、舌苔早筛。系统自动生成结构化档案并云端同步至上级卫生院，实现老年心脑血管、呼吸道慢病的早筛早防。
+
+\subsubsection{市场调研与对比分析}
+通过对当前基层医疗信息化市场的调研，我们将本项目与传统的互联网远诊平台以及通用型医疗大模型进行了多维度的对比分析。如表\ref{tab:comparison}所示，本项目在核心架构、多模态感知深度与系统进化能力上具有显著的代差级优势。
+
+% --- 竞品对比分析表（融入最新硬核架构的升级版） ---
+\begin{table}[H]
+    \centering
+    \caption{“乡医智守”系统与现有解决方案核心能力对比}
+    \label{tab:comparison}
+    \renewcommand{\arraystretch}{1.5} % 保持文字呼吸感
+    
+    % 列宽分配：2cm(维度) + 4cm(传统) + 4cm(通用大模型) + 5cm(本项目)
+    \begin{tabular}{>{\centering\arraybackslash\zihao{5}\songti}m{2cm} >{\centering\arraybackslash\zihao{5}\songti}m{4cm} >{\centering\arraybackslash\zihao{5}\songti}m{4cm} >{\centering\arraybackslash\zihao{5}\songti}m{5cm}}
+        \toprule[1.5pt] 
+        \multicolumn{1}{c}{\zihao{5}\songti 对比维度} & \multicolumn{1}{c}{\zihao{5}\songti 传统互联网医疗平台} & \multicolumn{1}{c}{\zihao{5}\songti 通用型问诊大模型} & \multicolumn{1}{c}{\zihao{5}\songti 本项目（乡医智守）} \\
+        \midrule[0.75pt] 
+        交互门槛与\newline 适老体验 & 极高（需昂贵的远诊设备或老人自主操作APP） & 较高（一问一答，老人需准确描述症状，门槛高） & \textbf{极低}（方言转写 + 智能快捷回复 Smart Chips + 多轮主动追问引导） \\
+        \hdashline
+        感知能力与\newline 影像处理 & 依赖患者口述或纯人工视频面诊，极易遗漏体征 & 单体模型物理拼接，极易产生“模态竞争”与细节丢失 & \textbf{双引擎异质协同}（解耦感知与认知，专注攻克基层低分辨率“非标影像”体征提取） \\
+        \hdashline
+        推理依据与\newline 处方安全 & 高（取决于线上医生的个人水平，排队时间长） & 低（黑盒推理机制，极易产生医疗“幻觉”及用药禁忌） & \textbf{极高}（依托 GraphRAG 锁定权威指南，多跳推理生成“白盒化”可视循证路径） \\
+        \hdashline
+        系统闭环与\newline 持续进化 & 数据孤岛（看完即走，系统能力高度固化） & 无迭代（静态知识库，缺乏特定场景下的纠错机制） & \textbf{可自进化闭环}（HITL 人机环路沉淀医师纠错数据，驱动云端大模型低成本增量微调） \\
+        \bottomrule[1.5pt] 
+    \end{tabular}
+\end{table}
+
+\subsubsection{潜在社会价值}
+（1）科技向善：跨越数字鸿沟，推动基本公共医疗服务均等化。本项目积极响应“健康中国”战略，针对适老场景进行深度无障碍改造。通过极低的硬件配置成本、包容方言的语音识别以及首创的\textbf{动态智能快捷回复（Smart Chips）}，系统旨在让不擅长使用终端设备的西北农村老年群体也能无感享受到前沿 AI 红利。我们将基于“异质协同”打磨出的高鲁棒性感知能力精准下沉，切实缓解城乡之间医疗资源分配极度不均的痛点。
+
+（2）降本增效：践行“治未病”理念，应对老龄化与医保基金压力。基层医疗是全民健康的“守门人”。本项目通过感知-认知双引擎与图谱推理技术，赋予了基层首诊机构高精度的慢病早筛能力。特别是系统内置的\textbf{HITL医疗数据飞轮机制}，使得系统在无高昂标注与维护成本的前提下，具备了“越用越聪明”的持续进化力。这不仅将大量慢病的防御关口前移，更从根源上降低了社会的无效医疗支出，为缓解医保基金压力提供了强有力的数智化支撑。
+
+（3）人才赋能：打造“全天候导师”，助力乡村医生队伍建设。面对基层长期留不住高水平医师的困境，本系统重塑了“人机协同”的定位。系统不仅通过\textbf{多轮动态追问}与 GraphRAG 技术为乡医提供可视化的循证路径，更赋予了乡医一键纠错的闭环权限。这种基于\textbf{人机环路（HITL）}的模式，使乡医从单纯的“工具使用者”蜕变为医疗大模型进化的“共创者”，全面提升其临床辨证能力与职业尊严感。
+
+
+
+\subsection{所需支持}
+为确保“乡医智守”系统从算法研发走向基层常态化应用，本项目在实施阶段主要需要以下维度的资源与统筹支持：
+
+\subsubsection{硬件支持}
+本项目秉持“轻资产、云端化”的部署原则，核心算力全部采用云服务租赁模式，基层应用复用现有设备，不产生昂贵的重资产采购。具体需求如下：
+
+（1）云端算力实例：租赁 1 台用于\textbf{中西医双基座大模型并行加载}与数据飞轮对齐训练的高性能云端 GPU 算力实例（如配备 NVIDIA A100 80G 显卡）。依托高吞吐推理框架，实现“单卡双开”的极致降本。
+
+（2）云端应用服务器：租赁 1 台用于多智能体编排架构与后端 API 部署的云端应用服务器。
+
+（3）基层信息采集终端：复用乡村卫生室现有的普通 PC 及外接音视频采集终端（如免驱摄像头、降噪麦克风），零购入重资产，即可完成基层\textbf{非标多模态体征}的采集。
+
+（4）网络通信设施：配置 1 个稳定的云端公网 IP 与充足的上下行带宽，保障云边协同的低延迟通信。
+
+\subsubsection{软件依赖}
+本项目采用前后端分离架构，融合多智能体开发范式，核心技术栈与软件依赖均采用开源或免费方案：
+
+（1）前端框架：使用 Next.js（基于 React，采用 TypeScript 编写），保障适老化界面的高性能渲染与 Smart Chips 的动态加载。
+
+（2）后端框架与通信协议：采用 FastAPI 提供高性能的异步 RESTful 接口服务；利用 WebSocket 或 Server-Sent Events (SSE) 协议实现\textbf{智能体多轮问诊}的实时打字机效果及语音交互流。
+
+（（3）智能体构建与算法底座：基于 \textbf{LangGraph} 与 LangChain 框架，构建基于图状态机（Graph State Machine）与 Function Calling 的中西医多智能体协同编排网络，原生实现“多轮循环追问”与 HITL 打断机制；底层依赖 PyTorch 2.0 深度学习框架与 Neo4j 图数据库（社区开源版，用于构建平行的西医指南与中医经典双重图谱）。
+
+（4）底层运行环境：采用 Ubuntu 20.04 LTS 操作系统，配置 Python 3.10+、Node.js 18+，并全面采用 Docker 进行全栈容器化部署，实现双轨大模型的高效解耦运行。
+
+\subsubsection{资金支持}
+依托于全面的云端租赁方案与开源生态，本项目的资金预算极具性价比，重点投入于云算力租赁，而\textbf{微调所需的高价值偏好数据则通过系统内置的 HITL 机制零成本沉淀获取}。开源数据与图谱资料均为免费获取。具体资金预算如表\ref{tab:budget}所示。
+
+% --- 资金预算表（增加内部虚线及表头全居中优化） ---
+\begin{table}[H]
+    \centering
+    \caption{项目资金预算（人民币）}
+    \label{tab:budget}
+    \renewcommand{\arraystretch}{1.2}
+    
+    % 设置虚线样式
+    \setlength{\dashlinedash}{2pt}
+    \setlength{\dashlinegap}{2pt}
+    
+    % 定义表体内容平衡支柱
+    \newcommand{\vstrut}{\rule[-1.2ex]{0pt}{2.8ex}} 
+    % 定义表头专用平衡支柱，强行撑开上下对称空间
+    \newcommand{\headstrut}{\rule[-1.5ex]{0pt}{4ex}}
+    
+    \begin{tabular}{>{\centering\arraybackslash\zihao{5}\songti}m{1.2cm} >{\centering\arraybackslash\zihao{5}\songti}m{6.2cm} >{\centering\arraybackslash\zihao{5}\songti}m{6.2cm}}
+        \toprule[1.5pt] 
+        % 去掉 multicolumn，使用 headstrut 实现真正的垂直居中
+        \headstrut 序号 & \headstrut 科目名称 & \headstrut 金额 \\
+        \midrule[0.75pt] 
+        1 & \vstrut 云端双轨大模型微调与推理算力（A100） & $3$ 个月 $\times 5000$ 元/月 $= 1.50$ 万元 \\
+        \hdashline
+        2 & \vstrut 云端后端应用服务器租赁 & $12$ 个月 $\times 800$ 元/月 $= 0.96$ 万元 \\
+        \hdashline
+        3 & \vstrut 域名、公网带宽扩容及 SSL 证书费 & 预估总计 $= 0.20$ 万元 \\
+        \hdashline
+        4 & \vstrut 开源医疗双基座模型权重及基准数据集 & $0.00$ 万元（完全开源免费） \\
+        \hdashline
+        5 & \vstrut 西医指南与中医经典双重图谱语料库 & $0.00$ 万元（公开文献获取） \\
+        \midrule[0.75pt] % 合计行上面保留实线，以示区分
+        6 & \vstrut \textbf{合计} & \textbf{2.66 万元} \\
+        \bottomrule[1.5pt] 
+    \end{tabular}
+\end{table}
+
+\subsubsection{相关培训}
+为保障研发进度与系统的顺利落地，需针对团队成员及基层医务人员开展以下培训：
+
+（1）前后端通信联调培训：针对团队成员，深入学习 Next.js 前端与 FastAPI 后端在 WebSocket/SSE 协议下的实时流式通信方法。
+
+（2）云端与容器化部署培训：学习云端 GPU 算力实例的租用配置、Docker 容器化打包及\textbf{单卡双模型（vLLM）并发部署}的技术实操。
+
+（3）适老化终端及闭环实操培训：针对试点乡村医生，开展基于普通 PC 的适老化交互界面操作、图像规范化采集、多轮问诊引导以及 \textbf{HITL 一键纠错反馈功能}的实操培训。
+\newpage
+\section{项目规划}
+
+\subsection{整体目标}
+针对第八届中国研究生人工智能创新大赛的评审要求与周期，本项目的整体目标是：从底层算法微调到上层前后端工程架构打通，完整研发一套“乡医智守”基层适老型多模态中西医健康筛查原型系统，并力争在真实应用场景中完成初步验证。具体目标分为以下三个阶段：
+
+（1）系统原型构建与 LangGraph 流式联调。基于“云端轻量微调+边缘端零购入”的架构理念，完成以 Next.js 为前端、FastAPI 为后端、\textbf{LangGraph 为调度中枢}的云原生应用部署。跑通基于 WebSocket 协议的流式通信链路，实现多智能体（问诊、风控、影像、推理、开方）的业务编排与状态流转，最终产出具备完整交互闭环的可演示原型系统。
+
+（2）核心算法验证与中西医双轨协同推理达标。在实验室环境下，完成\textbf{“中西医双轨解耦”双基座模型}（基于 vLLM 的单卡双模型并发）的部署与 LoRA 微调，确保西医风控排雷与中医多模态辨证的准确率达到临床初筛标准；同时，基于 Neo4j 完成\textbf{平行的西医指南与中医经典双重图谱}构建。重点验证 LangGraph 状态机在“多轮动态追问”中的病史深挖能力，以及双重 GraphRAG 的防幻觉多跳推理性能，彻底杜绝致命的安全风险。
+
+（3）基层场景初步试点与 HITL 数据飞轮跑通。在比赛后期，争取将系统原型下沉至 1-2 个合作的乡村卫生室进行小规模业务试运行。引入 Human-in-the-Loop（HITL）机制，利用 LangGraph 原生的悬停打断点采集医师纠错反馈。基于这些临床高价值偏好数据，进一步对模型进行对齐微调，验证其在真实基层环境下的系统稳定性及“越用越聪明”的自进化能力。
+
+\subsection{技术创新点}
+与当前市面上的传统互联网远诊平台及通用型医疗大模型相比，本项目的核心技术创新点主要体现在架构、感知、认知与交互迭代四个维度：
+
+（1）架构层创新：基于 LangGraph 与单卡双开的云原生多智能体网络。突破传统大模型单点调用的局限，系统在云端首创基于 LangGraph 的图状态机（Graph State Machine）编排网络。通过原生的循环与打断机制，完美支撑了多轮追问与 HITL 人机环路。同时，依托 vLLM 高吞吐框架，在单台 A100（80G）算力下实现了两个 7B 级中西医大模型的异步并发调度，达到了极致的降本增效。
+
+（2）模型基座创新：避免模态竞争的“中西医双轨解耦”架构。摒弃传统单体医疗大模型强行融合中西医体系易引发的“知识污染”与“模态竞争”痛点，本项目首创解耦双基座：选用纯文本大模型（如华佗 HuatuoGPT）作为西医风控专家，专注急重症红旗征象排查；选用多模态模型（如 Shizhen-VL）作为中医感知专家，利用 LoRA 技术针对基层低分辨率非标影像进行特征提取与辨证。两者各司其职，彻底打破了通用大模型的领域鸿沟。
+
+（3）认知层创新：基于“双重 GraphRAG”的绝对防幻觉推理兜底。传统问诊大模型往往极易产生配伍禁忌等致命幻觉，本项目在底层并行构建了“西医基层临床指南”与“中医循证经典方剂”双知识图谱。系统在联合会诊时，西医智能体与中医智能体必须分别顺着各自的图谱路径输出可视化的循证依据，实现了对乡医诊疗思维的“白盒化”反哺与医疗安全的硬核兜底。
+
+（4）交互与迭代层创新：跨越数字鸿沟的适老引导与 HITL 数据飞轮。针对老年群体表达痛点，系统提供兼容方言的语音输入与动态生成的“适老化智能快捷回复（Smart Chips）”。更重要的是，在闭环末端创新性设计了极简的“医师一键复核”功能。乡医对 AI 诊断的修正将被系统静默收集，沉淀为高质量偏好数据集，以极低成本驱动云端双基座模型持续增量微调，在基层构建起具备自进化能力的医疗专病数据飞轮。
+
+\newpage
+\section{实施方案}
+
+\subsection{技术可行性分析}
+请阐述项目所需的数据如何采集、行业知识如何获取，是否有足够的算力、硬件支持保证项目顺利进行等可行性分析。
+
+\subsection{技术细节}
+请阐述项目相关技术细节，并结合可行性分析对核心技术进行论证及预期技术指标。
+
+\subsection{计划和分工}
+结合参赛时间点，简单阐述本项目的整体计划和团队分工。
+\newpage
+% ==========================================
+% 参考文献：加\hypertarget{标记名}{编号} 实现跳转目标
+% ==========================================
+\section{参考资料}
+\hypertarget{ref1}{[1]} 中华人民共和国国务院. 中华人民共和国国民经济和社会发展第十五个五年规划和2035年远景目标纲要[Z]. 北京: 人民出版社, 2025.
+
+\hypertarget{ref2}{[2]} 全国老龄工作委员会办公室. 中国人口老龄化发展趋势预测报告（2025-2035）[Z]. 2025.
+
+\hypertarget{ref3}{[3]} 国家卫生健康委员会. 2024年我国卫生健康事业发展统计公报[Z]. 2025.
+
+\hypertarget{ref4}{[4]} 国家卫生健康委员会、国家中医药管理局. “人工智能+医疗健康”发展行动计划（2025-2030年）[Z]. 2025.
+
+\end{document}

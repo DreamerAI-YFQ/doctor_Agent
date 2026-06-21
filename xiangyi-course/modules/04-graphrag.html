@@ -1,0 +1,56 @@
+<section class="module" id="module-4">
+  <div class="module-content">
+    <h2>4. GraphRAG：拒绝 AI 幻觉</h2>
+    <p>医疗系统最怕什么？——大模型“一本正经地胡说八道”。</p>
+    <p>为了让 AI 靠谱，系统用了 <strong>GraphRAG (图谱增强生成)</strong> 技术。AI 在回答问题前，必须先去“翻医书”。而这本医书，存在一个叫 <strong>Neo4j</strong> 的图数据库里。</p>
+
+    <div class="callout callout-insight">
+      <div class="callout-icon">🔍</div>
+      <div class="callout-text">
+        <strong>图数据库有什么不一样？</strong><br>
+        传统数据库（如 MySQL）存的是“表格”，像 Excel。<br>
+        图数据库（Neo4j）存的是“关系网”，像思维导图：【感冒】->导致->【咳嗽】。
+      </div>
+    </div>
+
+    <div class="translation-block">
+      <div class="code-column">
+        <pre><code class="language-cypher">
+// Neo4j 图数据库查询语言
+MATCH (s:Symptom {name: '头晕'})-[:INDICATES]->(d:Disease)
+WHERE d.severity = 'RedFlag'
+RETURN d.name, d.treatment
+        </code></pre>
+      </div>
+      <div class="english-column">
+        <p><strong>Cypher 查询语句</strong>：大白话解释就是：“给我找出所有跟‘头晕’相关的、且危险等级是‘红色警报’的疾病和治疗方案。”</p>
+        <p>大模型拿着这句话去数据库里一查，查出来真正的医学知识后，再把知识翻译成温柔的话告诉村医，这样就绝不会瞎编乱造了。</p>
+      </div>
+    </div>
+
+    <div class="quiz" id="quiz-1">
+      <div class="quiz-question">
+        <h4 class="quiz-title">小测验：你要做一个能分析公司里“谁是关键人物（比如 A认识B，B是C的老板）”的 AI，你应该让 AI 搭配什么数据库？</h4>
+        <div class="quiz-options">
+          <label class="quiz-option">
+            <input type="radio" name="q1" value="a">
+            <span class="quiz-option-text">MySQL (关系型数据库)</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="q1" value="b" data-correct="true">
+            <span class="quiz-option-text">Neo4j (图数据库)</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="q1" value="c">
+            <span class="quiz-option-text">Redis (缓存数据库)</span>
+          </label>
+        </div>
+        <div class="quiz-feedback">
+          <p class="quiz-feedback-correct">🎉 答对啦！处理“A认识B，B管C”这种复杂关系网络，正是图数据库的强项。</p>
+          <p class="quiz-feedback-incorrect">❌ 不对哦。虽然 MySQL 也能存，但你要写极其复杂的“连表查询”，而图数据库天生就是为了处理这种“关系网”设计的。</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
